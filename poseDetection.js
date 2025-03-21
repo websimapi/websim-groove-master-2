@@ -50,9 +50,13 @@ export async function setupWebcam(videoElement) {
     return new Promise((resolve) => {
       videoElement.onloadedmetadata = () => {
         // Update canvas dimensions to match video
-        canvas.width = videoElement.width;
-        canvas.height = videoElement.height;
-        resolve(videoElement);
+        if (canvas && videoElement) {  // Check if elements still exist
+          canvas.width = videoElement.width;
+          canvas.height = videoElement.height;
+          resolve(videoElement);
+        } else {
+          resolve(null);
+        }
       };
     });
   } catch (error) {
@@ -202,4 +206,3 @@ export function comparePoses(pose1, pose2) {
   
   return similarity;
 }
-

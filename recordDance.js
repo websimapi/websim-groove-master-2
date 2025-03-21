@@ -62,8 +62,10 @@ function handleSongFileSelect(event) {
   
   // Get audio metadata (duration) when loaded
   audioElement.onloadedmetadata = () => {
-    songData.duration = audioElement.duration;
-    updateStartButtonState();
+    if (audioElement) {  
+      songData.duration = audioElement.duration;
+      updateStartButtonState();
+    }
   };
   
   // Update file info in the UI
@@ -205,4 +207,3 @@ export function resetRecordingScreen() {
   poseFrames = [];
   updateRecordingStatus(false);
 }
-

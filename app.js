@@ -182,11 +182,15 @@ async function initializeWebcam() {
   try {
     // Set up webcam
     const video = document.getElementById('webcam');
+    if (!video) throw new Error('Webcam element not found');
+    
     await setupWebcam(video);
     
     // Clone webcam stream to player webcam
     const playerVideo = document.getElementById('player-webcam');
-    playerVideo.srcObject = video.srcObject;
+    if (playerVideo && video.srcObject) {
+      playerVideo.srcObject = video.srcObject;
+    }
     
     // Initialize pose detection
     await initPoseDetection(
