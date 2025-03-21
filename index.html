@@ -95,6 +95,17 @@
     </div>
   </div>
 
+  <script>
+    // Define showScreen early to avoid reference errors
+    window.showScreen = function(screenId) {
+      // This will be overridden by the actual implementation in app.js
+      // But it prevents the reference error during initial load
+      document.querySelectorAll('.screen').forEach(screen => {
+        screen.classList.remove('active');
+      });
+      document.getElementById(screenId).classList.add('active');
+    };
+  </script>
   <script src="socket.js" type="module"></script>
   <script src="poseDetection.js" type="module"></script>
   <script src="avatarRenderer.js" type="module"></script>
