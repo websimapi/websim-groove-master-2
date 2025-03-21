@@ -18,6 +18,9 @@ export async function initPoseDetection(videoEl, canvasEl) {
       enableSmoothing: true,
       trackerType: poseDetection.TrackerType.BoundingBox,
       multiPoseMaxDimension: 256,
+      modelConfig: {
+        architecture: 'SinglePose.Lightning'
+      }
     };
     
     detector = await poseDetection.createDetector(
