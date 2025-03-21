@@ -1,0 +1,107 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Groove Master</title>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5.1635988162/pose.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/pose-detection@2.0.0/dist/pose-detection.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-core@4.2.0/dist/tf-core.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-webgl@4.2.0/dist/tf-backend-webgl.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js"></script>
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js" type="module"></script>
+</head>
+<body>
+  <div id="app">
+    <div id="lobby" class="screen active">
+      <h1>Groove Master</h1>
+      <div id="lobby-container">
+        <div id="dancers-container"></div>
+        <div id="ui-panel">
+          <button id="join-dance-btn" class="action-btn">Join Dance Floor</button>
+          <button id="record-dance-btn" class="action-btn">Record New Dance</button>
+          <button id="gallery-btn" class="action-btn">Song Gallery</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="record-screen" class="screen">
+      <h2>Record Your Dance</h2>
+      <div id="record-container">
+        <div id="webcam-container">
+          <video id="webcam" autoplay playsinline></video>
+          <canvas id="pose-canvas"></canvas>
+        </div>
+        <div id="record-controls">
+          <div id="song-upload">
+            <h3>Upload a Song</h3>
+            <input type="file" id="song-file" accept="audio/*">
+            <input type="text" id="song-title" placeholder="Song Title">
+            <input type="text" id="song-artist" placeholder="Artist">
+          </div>
+          <div id="recording-controls">
+            <button id="start-recording-btn" class="action-btn" disabled>Start Recording</button>
+            <button id="stop-recording-btn" class="action-btn" disabled>Stop Recording</button>
+            <audio id="record-audio-player" controls></audio>
+          </div>
+          <button id="back-to-lobby-from-record" class="back-btn">Back to Lobby</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="play-screen" class="screen">
+      <h2 id="current-song-title">Playing: Song Title</h2>
+      <div id="play-container">
+        <div id="game-area">
+          <div id="player-container">
+            <video id="player-webcam" autoplay playsinline></video>
+            <canvas id="player-pose-canvas"></canvas>
+          </div>
+          <div id="reference-container">
+            <canvas id="reference-pose-canvas"></canvas>
+          </div>
+          <div id="score-container">
+            <div id="current-score">Score: 0</div>
+            <div id="match-quality">Match: 0%</div>
+          </div>
+        </div>
+        <div id="play-controls">
+          <audio id="play-audio-player" controls></audio>
+          <button id="quit-dance-btn" class="action-btn">Quit Dance</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="gallery-screen" class="screen">
+      <h2>Song Gallery</h2>
+      <div id="gallery-container">
+        <div id="songs-list"></div>
+      </div>
+      <button id="back-to-lobby-from-gallery" class="back-btn">Back to Lobby</button>
+    </div>
+
+    <div id="score-screen" class="screen">
+      <h2>Dance Complete!</h2>
+      <div id="final-score-container">
+        <h3 id="final-song-title">Song Title</h3>
+        <div id="final-score">Final Score: 0</div>
+        <div id="high-score-message"></div>
+        <div id="leaderboard">
+          <h3>Leaderboard</h3>
+          <ul id="leaderboard-list"></ul>
+        </div>
+        <button id="back-to-lobby-from-score" class="back-btn">Back to Lobby</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="socket.js" type="module"></script>
+  <script src="poseDetection.js" type="module"></script>
+  <script src="avatarRenderer.js" type="module"></script>
+  <script src="recordDance.js" type="module"></script>
+  <script src="playDance.js" type="module"></script>
+  <script src="gallery.js" type="module"></script>
+  <script src="app.js" type="module"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
