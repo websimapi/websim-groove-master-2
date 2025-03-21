@@ -73,7 +73,7 @@ function createSongCard(dance) {
   const playButton = document.createElement('button');
   playButton.textContent = 'Play Dance';
   playButton.addEventListener('click', () => {
-    showScreen('play-screen');
+    window.showScreen('play-screen');
     startDance(dance.id);
   });
   
@@ -137,15 +137,3 @@ function previewSong(dance) {
     }
   };
 }
-
-// Show a specific screen
-function showScreen(screenId) {
-  // Hide all screens
-  document.querySelectorAll('.screen').forEach(screen => {
-    screen.classList.remove('active');
-  });
-  
-  // Show the target screen
-  document.getElementById(screenId).classList.add('active');
-}
-

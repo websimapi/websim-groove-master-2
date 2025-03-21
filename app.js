@@ -230,4 +230,3 @@ window.addEventListener('DOMContentLoaded', init);
 window.app = {
   showScreen
 };
-

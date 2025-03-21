@@ -170,10 +170,10 @@ async function endDance() {
     // Show high score message if in top 3
     const highScoreMessage = document.getElementById('high-score-message');
     if (userRank === 0) {
-      highScoreMessage.textContent = '🎉 New High Score! 🎉';
+      highScoreMessage.textContent = ' New High Score! ';
       highScoreMessage.style.color = 'var(--success-color)';
     } else if (userRank <= 2) {
-      highScoreMessage.textContent = `🎉 Top ${userRank + 1} Score! 🎉`;
+      highScoreMessage.textContent = ` Top ${userRank + 1} Score! `;
       highScoreMessage.style.color = 'var(--success-color)';
     } else {
       highScoreMessage.textContent = '';
@@ -211,7 +211,7 @@ async function endDance() {
     });
     
     // Show score screen
-    showScreen('score-screen');
+    window.showScreen('score-screen');
     
   } catch (error) {
     console.error('Failed to save score', error);
@@ -236,7 +236,7 @@ function quitDance() {
   updatePlayingStatus(false);
   
   // Return to lobby
-  showScreen('lobby');
+  window.showScreen('lobby');
 }
 
 // Reset the game state
@@ -252,19 +252,7 @@ function resetGameState() {
   playerCanvasElement.style.border = '3px solid var(--secondary-color)';
 }
 
-// Show a specific screen
-function showScreen(screenId) {
-  // Hide all screens
-  document.querySelectorAll('.screen').forEach(screen => {
-    screen.classList.remove('active');
-  });
-  
-  // Show the target screen
-  document.getElementById(screenId).classList.add('active');
-}
-
 // Get room instance from imported module
 function getRoomInstance() {
   return window.room;
 }
-
